@@ -14,17 +14,23 @@ const highlights = [
 
 <Base>
   <section class="hero">
-    <div class="container">
-      <span class="eyebrow">{site.location}</span>
-      <h1>A family farm growing life back into the land.</h1>
-      <p class="lead">
-        The Inkpot is a permaculture organic farm practising regenerative agriculture, turning
-        exhausted ground into abundance, with high welfare animals, award winning produce, courses
-        and open days.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/visit/">Plan a visit</a>
-        <a class="btn btn-clay" href={site.shopUrl} rel="noopener">Shop online</a>
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">{site.location}</span>
+        <h1>A family farm growing life back into the land.</h1>
+        <p class="lead">
+          The Inkpot is a permaculture organic farm practising regenerative agriculture, turning
+          exhausted ground into abundance, with high welfare animals, award winning produce, courses
+          and open days.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/visit/">Plan a visit</a>
+          <a class="btn btn-clay" href={site.shopUrl} rel="noopener">Shop online</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="/images/cattle.webp" width="900" height="600" loading="eager"
+          alt="Lincoln Red cattle grazing alongside sheep in lush summer pasture at The Inkpot" />
       </div>
     </div>
   </section>
@@ -93,6 +99,30 @@ const highlights = [
   </section>
 
   <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Life on the farm</span>
+        <h2>A living, working landscape.</h2>
+        <p class="lead" style="margin-left:auto;margin-right:auto">From lambing in spring to the flock grazing through summer, there is always something happening.</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="/images/lambs.webp" loading="lazy" alt="Two newborn lambs resting together in grass and clover" />
+          <figcaption>New lambs in the clover</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/ewe-and-lamb.webp" loading="lazy" alt="A black ewe with her black and white lamb in the field" />
+          <figcaption>Lambing time with the flock</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/collie-sunset.webp" loading="lazy" alt="A border collie watching over the fields at sunset" />
+          <figcaption>Keeping watch at sunset</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-green">
     <div class="container">
       <SocialFeed />
     </div>
