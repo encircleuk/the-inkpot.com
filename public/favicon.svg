@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="The Inkpot">
+  <circle cx="32" cy="32" r="31" fill="#3f6b43"/>
+  <!-- inkpot -->
+  <path d="M20 34 h24 v10 a8 8 0 0 1 -8 8 h-8 a8 8 0 0 1 -8 -8 z" fill="#f6f1e4"/>
+  <rect x="18" y="29" width="28" height="7" rx="3.5" fill="#f6f1e4"/>
+  <!-- quill -->
+  <path d="M38 30 C44 20 50 14 54 12 C52 18 48 26 40 33 Z" fill="#c9a227"/>
+  <path d="M40 31 L34 40" stroke="#c9a227" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

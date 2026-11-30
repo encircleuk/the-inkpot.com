@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+---
+
+<Base title="Shop" description="Buy The Inkpot's organic beef, lamb, mutton, eggs, honey, wool and sheepskins at the farm shop or order online through Open Food Network.">
+  <section class="hero">
+    <div class="container narrow">
+      <span class="eyebrow">Farm shop</span>
+      <h1>Good food, grown and reared here.</h1>
+      <p class="lead">
+        Our farm shop is stocked with our own organic produce. Buy in person on our monthly farm
+        days, or order online for collection through our Open Food Network shop.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-clay" href={site.shopUrl} rel="noopener">Order online</a>
+        <a class="btn btn-ghost" href="/visit/">Opening times</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>In the shop</h3>
+          <ul class="pills">
+            <li>Dexter &amp; Lincoln Red beef</li>
+            <li>Lamb, hogget &amp; mutton</li>
+            <li>Seasonal turkeys</li>
+            <li>Eggs</li>
+            <li>Honey</li>
+            <li>Wool &amp; sheepskins</li>
+          </ul>
+          <p style="margin-top:16px">Everything is organic, high welfare, and reared on the farm.</p>
+        </div>
+        <div class="card">
+          <h3>How to buy</h3>
+          <ul class="checklist">
+            <li><strong>In person</strong> on our open days, first Saturday of the month, 10am to 4pm.</li>
+            <li><strong>Online</strong> through our Open Food Network shop for collection.</li>
+            <li><strong>Larger orders</strong>, such as beef boxes, by arrangement, just get in touch.</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:18px">
+            <a class="btn btn-primary" href={site.shopUrl} rel="noopener">Visit the online shop</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <div class="cta">
+        <h2>Order from the farm.</h2>
+        <p>Our online shop runs on Open Food Network, supporting local, seasonal food.</p>
+        <a class="btn btn-clay" href={site.shopUrl} rel="noopener">Shop now</a>
+      </div>
+    </div>
+  </section>
+</Base>

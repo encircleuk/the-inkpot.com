@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import { upcoming, events, fmtDay, fmtMonth, fmtYear, fmtFull } from "../events";
+import { site } from "../site";
+
+const list = upcoming();
+const showList = list.length ? list : events; // if nothing upcoming, show all as a programme
+---
+
+<Base title="Courses & Events" description="Open days, volunteer days and permaculture courses at The Inkpot organic farm in Lincolnshire.">
+  <section class="hero">
+    <div class="container narrow">
+      <span class="eyebrow">Courses &amp; Events</span>
+      <h1>What is on at the farm.</h1>
+      <p class="lead">
+        Through the year we open the farm, welcome volunteers, and teach permaculture and
+        regenerative growing. Here is what is coming up.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      {showList.length === 0 ? (
+        <p>Dates are being confirmed. Follow us on <a href={site.facebook} rel="noopener">Facebook</a> for the latest, or <a href="/contact/">get in touch</a>.</p>
+      ) : (
+        <div class="events">
+          {showList.map((e) => (
+            <div class="event">
+              <div class="date">
+                <div class="d">{fmtDay(e.date)}</div>
+                <div class="m">{fmtMonth(e.date)}</div>
+                <div class="y">{fmtYear(e.date)}</div>
+              </div>
+              <div>
+                <span class="kind">{e.kind}</span>
+                <h3>{e.title}</h3>
+                <p>{e.summary}</p>
+                <p style="margin-top:6px; font-size:0.85rem; color:var(--clay-dark)">{fmtFull(e.date)}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <p style="margin-top:28px" class="feed-note">
+        To book a course or ask about a volunteer day, <a href="/contact/">contact us</a> or message us on
+        <a href={site.facebook} rel="noopener">Facebook</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-green">
+    <div class="container narrow">
+      <h2>Regular on the farm</h2>
+      <ul class="checklist">
+        <li><strong>Open days</strong>, the first Saturday of every month, 10am to 4pm.</li>
+        <li><strong>Volunteer days</strong>, learn by doing alongside the team.</li>
+        <li><strong>Permaculture courses</strong>, from introductions to deeper design courses.</li>
+        <li><strong>Visits</strong> by arrangement for groups and individuals.</li>
+      </ul>
+    </div>
+  </section>
+</Base>

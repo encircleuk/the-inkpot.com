@@ -1,0 +1,13 @@
+# build output
+dist/
+# astro generated types
+.astro/
+# dependencies
+node_modules/
+# logs
+npm-debug.log*
+# os
+.DS_Store
+# cloudflare / wrangler
+.wrangler/
+.dev.vars

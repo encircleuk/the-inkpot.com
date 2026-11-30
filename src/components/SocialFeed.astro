@@ -1,0 +1,38 @@
+---
+import { site } from "../site";
+// Facebook Page Plugin (free, no account needed). Shows The Inkpot's latest posts.
+const fbHref = encodeURIComponent(site.facebook);
+const fbSrc = `https://www.facebook.com/plugins/page.php?href=${fbHref}&tabs=timeline&width=500&height=640&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`;
+---
+
+<div class="split" style="align-items:start">
+  <div>
+    <span class="eyebrow">From the farm</span>
+    <h2>Latest from The Inkpot</h2>
+    <p>
+      We post regularly on Facebook and Instagram, open days, what is in the farm shop,
+      new arrivals in the fields and courses coming up. Give us a follow to keep up.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={site.facebook} rel="noopener">Follow on Facebook</a>
+      <a class="btn btn-ghost" href={site.instagram} rel="noopener">Follow on Instagram</a>
+    </div>
+    <p class="feed-note" style="margin-top:20px">
+      Editor note: this shows the live Facebook feed. To combine Facebook and Instagram
+      (@inkpotfarm) into one gallery, paste an Elfsight or EmbedSocial "Social Feed" widget
+      snippet in place of the Facebook embed.
+    </p>
+  </div>
+  <div class="embed" aria-label="The Inkpot on Facebook">
+    <iframe
+      src={fbSrc}
+      height="640"
+      style="width:100%;min-width:260px"
+      scrolling="no"
+      frameborder="0"
+      allowfullscreen={true}
+      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+      title="The Inkpot on Facebook"
+      loading="lazy"></iframe>
+  </div>
+</div>

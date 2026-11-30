@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+const mapSrc = "https://www.google.com/maps?q=NG34+0AH&output=embed";
+---
+
+<Base title="Visit" description="Visit The Inkpot organic farm near Scredington, Sleaford, Lincolnshire. Open days the first Saturday of each month, 10am to 4pm, and visits by arrangement.">
+  <section class="hero">
+    <div class="container narrow">
+      <span class="eyebrow">Visit</span>
+      <h1>Come and spend time on the farm.</h1>
+      <p class="lead">
+        We open the farm on the first Saturday of every month, 10am to 4pm, with farm tours, the
+        shop and refreshments. Visits at other times are warmly welcomed by arrangement.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split" style="align-items:start">
+      <div>
+        <h2>Opening &amp; visits</h2>
+        <ul class="checklist">
+          <li><strong>Open days:</strong> first Saturday of the month, 10am to 4pm. Just turn up.</li>
+          <li><strong>Other times:</strong> visits by arrangement, please contact us first.</li>
+          <li><strong>Groups &amp; schools:</strong> welcome by arrangement.</li>
+        </ul>
+
+        <h2 style="margin-top:32px">Finding us</h2>
+        <p>
+          {site.addressLines.join(", ")}.
+        </p>
+        <h3>Getting here sustainably</h3>
+        <p>
+          Trains run to Sleaford and Heckington. Community buses can be booked ahead, and it is a
+          pleasant cycle or walk from the station.
+        </p>
+        <div class="hero-actions" style="margin-top:18px">
+          <a class="btn btn-primary" href="/contact/">Arrange a visit</a>
+          <a class="btn btn-ghost" href="/courses/">See open days</a>
+        </div>
+      </div>
+      <div class="embed" aria-label="Map to The Inkpot">
+        <iframe
+          src={mapSrc}
+          height="420"
+          style="width:100%"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Map showing The Inkpot near Scredington, NG34 0AH"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

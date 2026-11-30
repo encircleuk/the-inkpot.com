@@ -1,0 +1,28 @@
+# Sveltia CMS configuration (Decap/Netlify CMS compatible).
+# Login uses GitHub. To enable it you need a one-time OAuth app + auth relay;
+# see the README section "Enabling the CMS login".
+
+backend:
+  name: github
+  repo: encircleuk/the-inkpot.com
+  branch: main
+  # base_url: https://<your-oauth-relay>   # set once the OAuth relay is deployed
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: events
+    label: "Courses & Events"
+    label_singular: "Event"
+    description: "Open days, volunteer days and courses shown on the Courses & Events page."
+    folder: "src/content/events"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { name: title, label: "Title", widget: string }
+      - { name: date, label: "Date", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: kind, label: "Type", widget: select, options: ["Open Day", "Course", "Volunteering", "Event"], default: "Open Day" }
+      - { name: summary, label: "Short summary", widget: text, hint: "One or two lines shown in the list." }
+      - { name: body, label: "Details", widget: markdown }

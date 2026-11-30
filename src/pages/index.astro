@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import SocialFeed from "../components/SocialFeed.astro";
+import { site } from "../site";
+import { upcoming, fmtDay, fmtMonth, fmtYear } from "../events";
+
+const next = upcoming(3);
+const highlights = [
+  { icon: "\u{1F331}", title: "Regenerative by nature", body: "We farm with permaculture principles, recovering tired land into living, abundant soil." },
+  { icon: "\u{1F404}", title: "High welfare livestock", body: "Cattle, sheep, chickens, turkeys and goats, raised slowly and with care." },
+  { icon: "\u{1F6D2}", title: "Award winning produce", body: "Organic meat, wool, honey, sheepskins and eggs, from our fields to your table." },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">{site.location}</span>
+      <h1>A family farm growing life back into the land.</h1>
+      <p class="lead">
+        The Inkpot is a permaculture organic farm practising regenerative agriculture, turning
+        exhausted ground into abundance, with high welfare animals, award winning produce, courses
+        and open days.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/visit/">Plan a visit</a>
+        <a class="btn btn-clay" href={site.shopUrl} rel="noopener">Shop online</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {highlights.map((h) => (
+          <div class="card">
+            <span class="icon">{h.icon}</span>
+            <h3>{h.title}</h3>
+            <p>{h.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-green">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Farm shop</span>
+        <h2>Real food, grown and reared here.</h2>
+        <p>
+          Our farm shop is stocked with our own organic beef, lamb, mutton and eggs, alongside honey,
+          wool and sheepskins. Open on our monthly farm days, or order online for collection through
+          our Open Food Network shop.
+        </p>
+        <ul class="pills">
+          <li>Dexter &amp; Lincoln Red beef</li>
+          <li>Lamb, hogget &amp; mutton</li>
+          <li>Eggs</li>
+          <li>Honey</li>
+          <li>Wool &amp; sheepskins</li>
+        </ul>
+        <div class="hero-actions" style="margin-top:22px">
+          <a class="btn btn-primary" href={site.shopUrl} rel="noopener">Order from the shop</a>
+          <a class="btn btn-ghost" href="/shop/">About the shop</a>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="eyebrow">Next on the farm</span>
+        {next.length === 0 ? (
+          <p>Dates for our next open days and courses are coming soon. <a href="/courses/">See what is on</a>.</p>
+        ) : (
+          <div class="events">
+            {next.map((e) => (
+              <div class="event">
+                <div class="date">
+                  <div class="d">{fmtDay(e.date)}</div>
+                  <div class="m">{fmtMonth(e.date)}</div>
+                  <div class="y">{fmtYear(e.date)}</div>
+                </div>
+                <div>
+                  <span class="kind">{e.kind}</span>
+                  <h3>{e.title}</h3>
+                  <p>{e.summary}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        <p style="margin-top:16px"><a href="/courses/">All courses &amp; events</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SocialFeed />
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <div class="cta">
+        <h2>Come and see us.</h2>
+        <p>We open the farm on the first Saturday of every month, 10am to 4pm. Visits at other times by arrangement.</p>
+        <a class="btn btn-clay" href="/visit/">Visit the farm</a>
+      </div>
+    </div>
+  </section>
+</Base>
