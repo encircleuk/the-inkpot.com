@@ -8,8 +8,12 @@
   "name": "the-inkpot-com",
   "compatibility_date": "2026-11-30",
   "main": "worker/index.js",
-  // Keep variables set in the dashboard (GITHUB_CLIENT_ID) across deploys.
-  "keep_vars": true,
+  // GitHub OAuth App client id. This is a public value (it appears in the OAuth
+  // redirect URL), so it is safe to commit. The matching GITHUB_CLIENT_SECRET is
+  // an encrypted Worker secret, set in the Cloudflare dashboard.
+  "vars": {
+    "GITHUB_CLIENT_ID": "Ov23liZkdIZdUWDnuQme"
+  },
   "assets": {
     "directory": "dist",
     "binding": "ASSETS",
