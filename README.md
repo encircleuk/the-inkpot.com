@@ -59,12 +59,23 @@ Worker's **Settings -> Build**, set:
 
 ## Enabling the CMS login
 
-Sveltia CMS at `/admin` signs in with GitHub, which needs a small OAuth relay (because
-GitHub OAuth cannot run purely in the browser):
+Sveltia CMS at `/admin` signs in with GitHub. The OAuth relay is built into this
+site's own Worker (`worker/index.js`, endpoints `/auth` and `/callback`), so no
+separate service is needed. Two one-time steps enable it:
 
-1. Deploy an OAuth relay, for example the open-source **sveltia-cms-auth** Cloudflare Worker.
-2. Create a **GitHub OAuth App** (callback = the relay URL) and give the relay its client id/secret.
-3. Set `base_url` (and if needed `auth_endpoint`) in `public/admin/config.yml` to the relay.
-4. Give the editors write access to this repo.
+1. **Create a GitHub OAuth App** (GitHub -> Settings -> Developer settings ->
+   OAuth Apps -> New OAuth App):
+   - Homepage URL: `https://the-inkpot.com`
+   - Authorization callback URL: `https://the-inkpot.com/callback`
+   - Register it, then copy the **Client ID** and generate a **Client Secret**.
+2. **Add them to the Worker** (Cloudflare -> the-inkpot-com -> Settings ->
+   Variables and Secrets):
+   - Variable `GITHUB_CLIENT_ID` = the Client ID (plaintext)
+   - Secret `GITHUB_CLIENT_SECRET` = the Client Secret (encrypted)
 
-Until that is set up, the site works fully; only the `/admin` login is inactive.
+Also make sure each editor has write access to this repository. Editors then go
+to `https://the-inkpot.com/admin`, sign in with GitHub, and their changes are
+committed to `main` (which auto-deploys).
+
+Until the Client ID/Secret are set, the site works fully; only the `/admin`
+login is inactive.

@@ -1,12 +1,13 @@
 # Sveltia CMS configuration (Decap/Netlify CMS compatible).
-# Login uses GitHub. To enable it you need a one-time OAuth app + auth relay;
-# see the README section "Enabling the CMS login".
+# Login uses GitHub via the OAuth relay built into this site's Worker
+# (/auth and /callback). See the README section "Enabling the CMS login"
+# for the one-time GitHub OAuth App + Worker variables needed.
 
 backend:
   name: github
   repo: encircleuk/the-inkpot.com
   branch: main
-  # base_url: https://<your-oauth-relay>   # set once the OAuth relay is deployed
+  base_url: https://the-inkpot.com
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
