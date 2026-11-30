@@ -13,6 +13,9 @@
   "assets": {
     "directory": "dist",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Always run the Worker first for the OAuth endpoints so they can never be
+    // intercepted by static-asset 404 handling.
+    "run_worker_first": ["/auth", "/callback"]
   }
 }
