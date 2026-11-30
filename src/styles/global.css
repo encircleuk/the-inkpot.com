@@ -182,3 +182,11 @@ a:hover { color: var(--clay-dark); }
   .cta { padding: 32px 22px; }
   .nav-links { gap: 14px; font-size: 0.9rem; }
 }
+
+/* Two-up gallery */
+.gallery.gallery-2 { grid-template-columns: repeat(2, 1fr); }
+.gallery.gallery-2 img { height: 320px; }
+@media (max-width: 560px) {
+  .gallery.gallery-2 { grid-template-columns: 1fr; }
+  .gallery.gallery-2 img { height: 240px; }
+}
