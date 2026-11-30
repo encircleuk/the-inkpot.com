@@ -1,0 +1,9 @@
+{
+  // the-inkpot.com: static site served by a Cloudflare Worker with static assets.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-inkpot-com",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "."
+  }
+}
