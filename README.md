@@ -46,6 +46,12 @@ Online orders go to the farm's existing **Open Food Network** shop
 (`https://openfoodnetwork.org.uk/the-inkpot/shop`), linked from the Shop page, header and
 footer. The site does not handle payments itself.
 
+## Contact page
+
+The Contact page lists email, phone, address and social links only. An enquiry
+form can be added later, either with a simple hosted form service or a small
+`/api/contact` endpoint in the Worker using Cloudflare Email Routing.
+
 ## Deployment (Cloudflare Workers Builds)
 
 Connected repo deploys on every push to `main`. In the Cloudflare dashboard, under the
