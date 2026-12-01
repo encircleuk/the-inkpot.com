@@ -139,6 +139,10 @@ a:hover { color: var(--clay-dark); }
 .event h3 { margin: 0 0 4px; font-size: 1.15rem; }
 .event .kind { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--clay-dark); margin-bottom: 4px; }
 .event p { margin: 0; font-size: 0.97rem; }
+.event-details { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.event-details p, .event-details ul, .event-details ol { margin: 0 0 8px; font-size: 0.95rem; color: var(--ink-soft); }
+.event-details ul, .event-details ol { padding-left: 20px; }
+.event-details > :last-child { margin-bottom: 0; }
 
 /* Split */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }

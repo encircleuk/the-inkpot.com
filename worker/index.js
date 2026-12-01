@@ -11,6 +11,11 @@
 //   GITHUB_CLIENT_SECRET  - encrypted Worker secret (Cloudflare dashboard)
 //
 // The callback handshake follows the Netlify/Decap/Sveltia postMessage protocol.
+//
+// Nightly rebuild: a Cron Trigger (wrangler.jsonc "triggers") calls scheduled(),
+// which POSTs to a Workers Builds Deploy Hook so "upcoming" events are
+// recalculated and past ones drop off. DEPLOY_HOOK_URL is an encrypted Worker
+// secret; without it the cron does nothing.
 
 const GH_AUTHORIZE = "https://github.com/login/oauth/authorize";
 const GH_TOKEN = "https://github.com/login/oauth/access_token";
@@ -23,6 +28,17 @@ export default {
     if (url.pathname === "/auth") return handleAuth(request, env, url);
     if (url.pathname === "/callback") return handleCallback(request, env, url);
     return env.ASSETS.fetch(request);
+  },
+
+  async scheduled(event, env, ctx) {
+    if (!env.DEPLOY_HOOK_URL) {
+      console.log("Nightly rebuild skipped: DEPLOY_HOOK_URL secret is not set.");
+      return;
+    }
+    const res = await fetch(env.DEPLOY_HOOK_URL, { method: "POST" });
+    const body = await res.text();
+    console.log(`Nightly rebuild requested: HTTP ${res.status} ${body.slice(0, 300)}`);
+    if (!res.ok) throw new Error(`Deploy hook failed with HTTP ${res.status}`);
   },
 };
 

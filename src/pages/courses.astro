@@ -25,21 +25,25 @@ const showList = list.length ? list : events; // if nothing upcoming, show all a
         <p>Dates are being confirmed. Follow us on <a href={site.facebook} rel="noopener">Facebook</a> for the latest, or <a href="/contact/">get in touch</a>.</p>
       ) : (
         <div class="events">
-          {showList.map((e) => (
-            <div class="event">
-              <div class="date">
-                <div class="d">{fmtDay(e.date)}</div>
-                <div class="m">{fmtMonth(e.date)}</div>
-                <div class="y">{fmtYear(e.date)}</div>
+          {showList.map((e) => {
+            const Details = e.Content;
+            return (
+              <div class="event">
+                <div class="date">
+                  <div class="d">{fmtDay(e.date)}</div>
+                  <div class="m">{fmtMonth(e.date)}</div>
+                  <div class="y">{fmtYear(e.date)}</div>
+                </div>
+                <div>
+                  <span class="kind">{e.kind}</span>
+                  <h3>{e.title}</h3>
+                  <p>{e.summary}</p>
+                  {e.hasDetails && <div class="event-details"><Details /></div>}
+                  <p style="margin-top:6px; font-size:0.85rem; color:var(--clay-dark)">{fmtFull(e.date)}</p>
+                </div>
               </div>
-              <div>
-                <span class="kind">{e.kind}</span>
-                <h3>{e.title}</h3>
-                <p>{e.summary}</p>
-                <p style="margin-top:6px; font-size:0.85rem; color:var(--clay-dark)">{fmtFull(e.date)}</p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
       <p style="margin-top:28px" class="feed-note">

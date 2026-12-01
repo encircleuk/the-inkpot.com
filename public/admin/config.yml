@@ -23,4 +23,4 @@ collections:
       - { name: date, label: "Date", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
       - { name: kind, label: "Type", widget: select, options: ["Open Day", "Course", "Volunteering", "Event"], default: "Open Day" }
       - { name: summary, label: "Short summary", widget: text, hint: "One or two lines shown in the list." }
-      - { name: body, label: "Details", widget: markdown }
+      - { name: body, label: "Details", widget: markdown, required: false, hint: "Optional. Shown under the summary on the Courses & Events page." }
