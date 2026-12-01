@@ -31,7 +31,7 @@ Two ways:
    Each has `title`, `date` (YYYY-MM-DD), `kind` (Open Day / Course / Volunteering / Event),
    `summary`, and the details below the frontmatter.
 2. **Through the CMS** - a Sveltia CMS editor is at `/admin`. It commits changes to the
-   repo for you (which then auto-deploy). Login needs a one-time setup, see below.
+   repo for you (which then auto-deploy).
 
 ## The social feed
 
@@ -62,26 +62,3 @@ Worker's **Settings -> Build**, set:
 - **Production branch:** `main`
 
 `wrangler.jsonc` serves `dist/` as static assets, with `/404.html` for unknown paths.
-
-## Enabling the CMS login
-
-Sveltia CMS at `/admin` signs in with GitHub. The OAuth relay is built into this
-site's own Worker (`worker/index.js`, endpoints `/auth` and `/callback`), so no
-separate service is needed. Two one-time steps enable it:
-
-1. **Create a GitHub OAuth App** (GitHub -> Settings -> Developer settings ->
-   OAuth Apps -> New OAuth App):
-   - Homepage URL: `https://the-inkpot.com`
-   - Authorization callback URL: `https://the-inkpot.com/callback`
-   - Register it, then copy the **Client ID** and generate a **Client Secret**.
-2. **Add them to the Worker** (Cloudflare -> the-inkpot-com -> Settings ->
-   Variables and Secrets):
-   - Variable `GITHUB_CLIENT_ID` = the Client ID (plaintext)
-   - Secret `GITHUB_CLIENT_SECRET` = the Client Secret (encrypted)
-
-Also make sure each editor has write access to this repository. Editors then go
-to `https://the-inkpot.com/admin`, sign in with GitHub, and their changes are
-committed to `main` (which auto-deploys).
-
-Until the Client ID/Secret are set, the site works fully; only the `/admin`
-login is inactive.

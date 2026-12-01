@@ -1,7 +1,4 @@
 # Sveltia CMS configuration (Decap/Netlify CMS compatible).
-# Login uses GitHub via the OAuth relay built into this site's Worker
-# (/auth and /callback). See the README section "Enabling the CMS login"
-# for the one-time GitHub OAuth App + Worker variables needed.
 
 backend:
   name: github
